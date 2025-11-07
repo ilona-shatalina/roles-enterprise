@@ -1,0 +1,180 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Роли (Расширенные) — внедрение AI-решений в крупных проектах</title>
+  <style>
+    :root { --bg:#ffffff; --card:#ffffff; --text:#0f172a; --muted:#5b6b80; --border:#e5e7eb; --chip:#f3f4f6; --accent:#0ea5e9; }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif}
+    .wrap{max-width:1220px;margin:0 auto;padding:28px 18px 40px}
+    h1{font-size:clamp(22px,3vw,30px);margin:0 0 6px}
+    .lead{margin:0 0 18px;color:var(--muted)}
+    .table{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:linear-gradient(180deg,rgba(15,23,42,.02),rgba(15,23,42,0))}
+    .thead,.trow{display:grid;grid-template-columns:240px repeat(5, 1fr);gap:0;border-bottom:1px solid var(--border);background:var(--card)}
+    .thead{background:#f8fafc;font-weight:700}
+    .cell{padding:12px 14px;border-right:1px solid var(--border)}
+    .trow .cell{padding:12px 14px;vertical-align:top}
+    .thead .cell:last-child,.trow .cell:last-child{border-right:0}
+    .group{grid-column:1 / -1;background:#f1f5f9;color:var(--text);font-weight:700}
+    ul{margin:6px 0 0 18px;padding:0}
+    li{margin:4px 0}
+    .muted{color:var(--muted);font-size:12px}
+    .legend{margin:12px 0 16px;color:var(--muted);font-size:12px}
+    @media (max-width: 980px){
+      .thead,.trow{grid-template-columns:1fr}
+      .thead .cell{display:none}
+      .cell{border-right:0;border-bottom:1px solid var(--border)}
+      .trow .cell:last-child{border-bottom:0}
+    }
+    .role{font-weight:700}
+  
+    .badge{display:inline-block;margin-left:8px;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid var(--border)}
+    .b-discovery{background:#e6f4ff}
+    .b-presale{background:#f4f3ff}
+    .b-pilot{background:#e9fbf0}
+    .b-golive{background:#fff7e6}
+    .b-run{background:#f3f4f6}
+    
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Расширенные роли: крупные/enterprise-внедрения</h1>
+      <p class="lead">Когда проект масштабируется: безопасность, on-prem, несколько департаментов, CI/CD моделей. Колонки — этапы, ячейки — ключевые действия.</p>
+      <div class="legend">Этапы: Discovery → Pre-sale → Pilot (PoC) → Go-Live → Run (SLA/поддержка)</div>
+    <div class="legend" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px">
+          <span class="badge b-discovery">Discovery</span>
+          <span class="badge b-presale">Pre-sale</span>
+          <span class="badge b-pilot">Pilot</span>
+          <span class="badge b-golive">Go-Live</span>
+          <span class="badge b-run">Run</span>
+        </div>
+      </header>
+
+    <section class="table" role="table" aria-label="Расширенные роли">
+      <div class="thead" role="row">
+        <div class="cell" role="columnheader">Роль</div>
+        <div class="cell" role="columnheader">Discovery <span class="badge b-discovery">исследование</span></div>
+        <div class="cell" role="columnheader">Pre-sale <span class="badge b-presale">предпродажа</span></div>
+        <div class="cell" role="columnheader">Pilot <span class="badge b-pilot">пилот</span></div>
+        <div class="cell" role="columnheader">Go-Live <span class="badge b-golive">запуск</span></div>
+        <div class="cell" role="columnheader">Run <span class="badge b-run">поддержка</span></div>
+      </div>
+
+      <!-- CLIENT GROUP -->
+      <div class="trow">
+        <div class="cell group">КЛИЕНТ</div>
+      </div>
+
+      <div class="trow" role="row">
+        <div class="cell"><div class="role">Executive Sponsor (C-level)</div><div class="muted">приоритет и бюджет</div></div>
+        <div class="cell">Даёт мандат, формулирует ожидания эффекта.</div>
+        <div class="cell">Поддерживает бизнес-кейс, снимает барьеры.</div>
+        <div class="cell">Контролирует прогресс, решает эскалации.</div>
+        <div class="cell">Одобряет масштабирование и инвестиции.</div>
+        <div class="cell">Курирует цели программы и ROI.</div>
+      </div>
+
+      <div class="trow" role="row">
+        <div class="cell"><div class="role">Enterprise / Domain Architect</div><div class="muted">ландшафт и интеграции</div></div>
+        <div class="cell">Определяет целевую архитектуру.</div>
+        <div class="cell">Требования к интеграциям и данным.</div>
+        <div class="cell">Аудит решений, PoC в контурах клиента.</div>
+        <div class="cell">Совместная эксплуатация/handoff.</div>
+        <div class="cell">Управляет эволюцией и масштабом.</div>
+      </div>
+
+      <div class="trow" role="row">
+        <div class="cell"><div class="role">Security & Compliance</div><div class="muted">CISO/DPO/Юр.</div></div>
+        <div class="cell">Оценивает риски/политики.</div>
+        <div class="cell">Требования комплаенса, DPA/NDA.</div>
+        <div class="cell">Тесты безопасности, контроль данных.</div>
+        <div class="cell">Аудит доступа, аттестация.</div>
+        <div class="cell">Постоянный контроль и отчётность.</div>
+      </div>
+
+      <div class="trow" role="row">
+        <div class="cell"><div class="role">Change Manager / Тренер</div><div class="muted">обучение и принятие</div></div>
+        <div class="cell">План коммуникаций и обучения.</div>
+        <div class="cell">Материалы, пилотные группы.</div>
+        <div class="cell">Онбординг пользователей.</div>
+        <div class="cell">Регламенты и инструкции.</div>
+        <div class="cell">Сбор фидбэка, улучшения.</div>
+      </div>
+
+      <div class="trow" role="row">
+        <div class="cell"><div class="role">RevOps / “win room”</div><div class="muted">сквозная выручка</div></div>
+        <div class="cell">Единые метрики успеха.</div>
+        <div class="cell">Финмодель пилота/масштаба.</div>
+        <div class="cell">Трекинг влияния на KPI.</div>
+        <div class="cell">План расширения/апсейла.</div>
+        <div class="cell">Регулярные QBR, рост ARPU.</div>
+      </div>
+
+      <!-- VENDOR GROUP -->
+      <div class="trow">
+        <div class="cell group">ИСПОЛНИТЕЛЬ</div>
+      </div>
+
+      <div class="trow" role="row">
+        <div class="cell"><div class="role">Product Manager</div><div class="muted">ценность и приоритеты</div></div>
+        <div class="cell">Карта ценности, гипотезы.</div>
+        <div class="cell">Roadmap, согласование scope.</div>
+        <div class="cell">Доставка результата пользователю.</div>
+        <div class="cell">Запуск по этапам, OKR.</div>
+        <div class="cell">Управление бэклогом и NPS.</div>
+      </div>
+
+      <div class="trow" role="row">
+        <div class="cell"><div class="role">MLOps / DevOps / SRE</div><div class="muted">CI/CD и стабильность</div></div>
+        <div class="cell">Требования к средам.</div>
+        <div class="cell">Пайплайны, IaC.</div>
+        <div class="cell">Мониторинг качества/латентности.</div>
+        <div class="cell">Харденинг, roll-back, алерты.</div>
+        <div class="cell">SLA, инциденты, масштабирование.</div>
+      </div>
+
+      <div class="trow" role="row">
+        <div class="cell"><div class="role">System Integrator (SI)</div><div class="muted">генподрядчик</div></div>
+        <div class="cell">Оценка ландшафта, план работ.</div>
+        <div class="cell">Контракты/ресурсы, риски.</div>
+        <div class="cell">Разработка и интеграции.</div>
+        <div class="cell">Промышленный деплой.</div>
+        <div class="cell">Поддержка и развитие.</div>
+      </div>
+
+      <div class="trow" role="row">
+        <div class="cell"><div class="role">Data Engineer (углубл.)</div><div class="muted">данные/пайплайны</div></div>
+        <div class="cell">Модель данных, источники.</div>
+        <div class="cell">Хранилища, DQ-контроль.</div>
+        <div class="cell">ETL/ELT, каталог, Lineage.</div>
+        <div class="cell">SLAs данных, версии.</div>
+        <div class="cell">Эксплуатация и governance.</div>
+      </div>
+
+      <div class="trow" role="row">
+        <div class="cell"><div class="role">UX/UI</div><div class="muted">опыт пользователей</div></div>
+        <div class="cell">Исследование и прототипы.</div>
+        <div class="cell">Дизайн сценариев/экранов.</div>
+        <div class="cell">Тестирование удобства.</div>
+        <div class="cell">Поддержка релиза.</div>
+        <div class="cell">Измерение adoption и улучшения.</div>
+      </div>
+
+      <div class="trow" role="row">
+        <div class="cell"><div class="role">QA Lead / Test automation</div><div class="muted">качество на масштабе</div></div>
+        <div class="cell">Стратегия тестирования.</div>
+        <div class="cell">Автотесты/регресс.</div>
+        <div class="cell">Нагрузочные/безопасность.</div>
+        <div class="cell">Контроль качества релиза.</div>
+        <div class="cell">Метрики дефектов, улучшения.</div>
+      </div>
+
+    </section>
+  </main>
+</body>
+</html>
